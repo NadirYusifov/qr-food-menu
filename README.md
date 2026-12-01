@@ -4,5 +4,5 @@
 ## 🌐 Demo:
 [Live Demo](https://qr-food-menu.netlify.app/)
 
-<!-- s## 📎 Referances:
-[Referances](https://qr-food-menu.netlify.app/referances) -->
+## 📎 Referances:
+[Referances](https://qr-food-menu.netlify.app/referances)
