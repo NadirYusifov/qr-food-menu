@@ -1,6 +1,7 @@
 import { data } from "../data/foods";
 import Card from "../components/card";
 import Tabs from "../components/tabs";
+import { Toaster } from "react-hot-toast";
 
 export default function Home() {
     const group = Object.groupBy(data, ({ category }) => category)
@@ -29,11 +30,9 @@ export default function Home() {
                                     <h1 className="text-2xl mt-20 pb-3">{category}</h1>
                                 </article>
                                 <div className="grid grid-cols-2 gap-4">
-                                    <>
-                                        {foods?.map((item, id) => (
+                                    {foods?.map((item, id) => (
                                             <Card key={id} food={item} />
-                                        ))}
-                                    </>
+                                    ))}
                                 </div>
                             </div>
                         ))}
@@ -41,6 +40,7 @@ export default function Home() {
                     <div className="mt-20">
                         <p className="text-lg">*Menular Sİ (süni intellekt) və bəziləri isə manual, yəni əl ilə yazılıb. Tərkiblərin bəzilərinə əlavələr və çıxatmalar olub. Bundan əlavə yeməklərin özləri və tərkibləri yanlış ola bilər.</p>
                     </div>
+                    <Toaster />
                 </div>
             </section>
         </>
