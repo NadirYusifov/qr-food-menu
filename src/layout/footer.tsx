@@ -9,7 +9,7 @@ export default function Footer() {
         </article>
         <article className="text-center pt-10 space-x-5">
           <Link to={"https://github.com/NadirYusifov/qr-food-menu"} className="text-lg">GitHub</Link>
-          <Link to={"referances"} className="text-lg">Referances</Link>
+          <Link to={"referances"} className="text-lg">Referanslar</Link>
         </article>
       </div>
     </footer>
