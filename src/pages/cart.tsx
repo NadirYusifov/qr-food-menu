@@ -1,7 +1,8 @@
-import { Trash } from "lucide-react";
+import { Link } from "react-router";
+import toast from "react-hot-toast";
 import { useCartStore } from "../lib/store";
-import NoPicture from "../assets/no-picture.jpg"
-import toast, { Toaster } from "react-hot-toast";
+import NoPicture from "../assets/no-picture.jpg";
+import { House, ShoppingBasket, Trash } from "lucide-react";
 
 export default function Cart() {
     const cart = useCartStore((state) => state.items)
@@ -9,7 +10,6 @@ export default function Cart() {
     const clear = useCartStore((state) => state.clearFoods)
     let increase = useCartStore((state) => state.increaseFood)
     let decrease = useCartStore((state) => state.decreaseFood)
-    console.log(cart)
 
     const removeFunction = () => {
         remove(),
@@ -21,41 +21,46 @@ export default function Cart() {
             <div className="container px-4 mx-auto">
                 <div className="flex place-content-between items-center mt-10 pt-3 pb-6">
                     <h1 className="text-xl">Səbət</h1>
-                    <button disabled={!cart.length} onClick={removeFunction} className={`bg-red-600 flex gap-2 rounded-lg px-4 py-2 text-white active:scale-97 transition-all ease-out disabled:cursor-not-allowed disabled:opacity-50`}><Trash /> Səbəti təmizlə</button>
+                    <button disabled={!cart.length} onClick={removeFunction} className="bg-red-700 flex gap-2 rounded-lg px-4 py-2 text-white active:scale-97 transition-all ease-out disabled:cursor-not-allowed disabled:opacity-50 shadow-md"><Trash /> Səbəti təmizlə</button>
                 </div>
-
-                {/* Səbətdə yoxdur yazılacaq. */}
                 {!cart.length && (
-                    <div className="flex place-content-center mt-20">
-                        <h1 className="text-2xl">Səbətdə məhsul yoxdur.</h1>
+                    <div className="flex flex-col items-center place-content-center mt-20">
+                        <span><ShoppingBasket color="#525252" size={80} /></span>
+                        <h1 className="text-2xl">Səbətdə yemək yoxdur.</h1>
+                        <p className="text-neutral-600 text-md">Əsas səhifəyə geri dön və səbətə yemək əlavə et.</p>
+                        <Link to={"/"}>
+                            <button className="bg-[#4F5B2A] flex items-center gap-2 text-white rounded-lg px-4 py-2 mt-5 cursor-pointer">
+                                <House />
+                                Əsas səhifə
+                            </button>
+                        </Link>
                     </div>
                 )}
-
                 {cart.map((item, index) => (
                     <>
                         <div key={index} className="border border-neutral-300 bg-white rounded-lg flex place-content-between px-4 py-4 mb-4">
                             <div className="flex flex-col justify-between">
                                 <article>
                                     <h1 className="text-xl pb-0.5">{item.name}</h1>
-                                    <p className="text-lg pb-2">{item.category}</p>
+                                    <p className="bg-[#B8892D] text-white text-md mb-2 mt-1 inline-block py-2 px-4 rounded-lg">{item.category}</p>
                                     <p className="text-neutral-800 pb-8">{item.ingedrients?.toString().replaceAll(",", ", ")}</p>
                                 </article>
                                 <div className="flex gap-6">
-                                    <div className="bg-[#4F5B2A] rounded-lg flex w-30 justify-between px-4 py-2">
-                                        <button onClick={() => decrease(item)} className="rounded-lg flex items-center justify-center text-white">-</button>
-                                        <span className="text-center text-white">{item.quantity}</span>
-                                        <button onClick={() => increase(item)} className="rounded-lg flex items-center justify-center text-white">+</button>
+                                    <div className="bg-neutral-100 rounded-lg flex w-30 justify-between items-center gap-5">
+                                        <button onClick={() => decrease(item)} disabled={item.quantity > 1 ? false : true} className="bg-[#4F5B2A] text-lg w-10 h-10 rounded-lg flex items-center justify-center text-white disabled:cursor-not-allowed disabled:opacity-50 transition-opacity ease-out">-</button>
+                                        <span className="text-center text-neutral-600">{item.quantity}</span>
+                                        {/* <input type="number" min={1} max={15}/> */}
+                                        <button onClick={() => increase(item)} className="bg-[#4F5B2A] text-lg w-10 h-10 rounded-lg flex items-center justify-center text-white">+</button>
                                     </div>
-                                    <button className="bg-red-600 py-2 px-4 text-white active:scale-97 rounded-lg font-medium" onClick={() => (clear(item), toast.success(`${item.name} məhsulu silindi!`))}>Sil</button>
+                                    <button className="bg-red-700 py-2 px-4 text-white active:scale-97 rounded-lg font-medium" onClick={() => (clear(item), toast.success(`${item.name} yeməyi səbətdən silindi!`))}>Sil</button>
                                 </div>
                             </div>
-                                <picture>
-                                    <img className="aspect-square" src={NoPicture} width={150} loading="lazy"/>
-                                </picture>
+                            <picture>
+                                <img className="aspect-square" src={NoPicture} width={150} loading="lazy" />
+                            </picture>
                         </div>
                     </>
                 ))}
-                <Toaster />
             </div>
         </section>
     )
