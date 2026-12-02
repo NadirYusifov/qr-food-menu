@@ -1,3 +1,4 @@
+import { House } from "lucide-react"
 import { Link } from "react-router"
 
 export default function NotFound() {
@@ -10,7 +11,10 @@ export default function NotFound() {
         </div>
         <div className="mt-3">
           <Link to={"/"}>
-            <button className="rounded-lg bg-[#4F5B2A] px-4 py-2 text-white cursor-pointer active:scale-97 transition-all ease-out">Əsas səhifə</button>
+            <button className="rounded-lg bg-[#4F5B2A] px-4 py-2 text-white cursor-pointer active:scale-97 transition-all ease-out flex items-center gap-2">
+              <House />
+              Əsas səhifə
+            </button>
           </Link>
         </div>
       </div>
