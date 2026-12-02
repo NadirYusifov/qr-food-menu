@@ -11,7 +11,7 @@ export default function Header() {
                 <nav className="flex justify-between items-center">
                     <Link to={"/"}><h1 className="text-2xl">QR Food Menu</h1></Link>
                     <Link to={"/cart"}>
-                        <button className="text-white flex items-center gap-2 bg-[#4F5B2A] rounded-lg px-4 py-2 active:scale-97 transition-all ease-out"><ShoppingCart /> Səbətdə {cart.length} yemək var</button>
+                        <button className="text-white flex items-center gap-2 bg-[#4F5B2A] rounded-lg px-4 py-2 active:scale-97 transition-all ease-out cursor-pointer shadow-md"><ShoppingCart /> Səbətdə {cart.length} yemək var</button>
                     </Link>
                 </nav>
             </div>
