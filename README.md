@@ -1,5 +1,5 @@
 # QR Food Menu
-<img src="src/assets/qr-menu-photo.png"/>
+<img src="src/assets/qr-food-menu-photo.png"/>
 
 ## 🌐 Demo:
 [Live Demo](https://qr-food-menu.netlify.app/)
