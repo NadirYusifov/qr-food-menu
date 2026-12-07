@@ -11,6 +11,7 @@ export default function Cart() {
     let increase = useCartStore((state) => state.increaseFood)
     let decrease = useCartStore((state) => state.decreaseFood)
 
+    // This is function for remove basket
     const removeFunction = () => {
         remove(),
             toast.success("Səbət təmizləndi!")
@@ -21,16 +22,16 @@ export default function Cart() {
             <div className="container px-4 mx-auto">
                 <div className="flex place-content-between items-center mt-10 pt-3 pb-6">
                     <h1 className="text-xl">Səbət</h1>
-                    <button disabled={!cart.length} onClick={removeFunction} className="bg-red-700 flex gap-2 rounded-lg px-4 py-2 text-white active:scale-97 transition-all ease-out disabled:cursor-not-allowed disabled:opacity-50 shadow-md"><Trash /> Səbəti təmizlə</button>
+                    <button disabled={!cart.length} onClick={removeFunction} className="bg-red-700 cursor-pointer flex gap-2 rounded-lg px-4 py-2 text-white active:scale-97 transition-all ease-out disabled:cursor-not-allowed disabled:opacity-50 shadow-md"><Trash /> Səbəti təmizlə</button>
                 </div>
                 {!cart.length && (
-                    <div className="flex flex-col items-center place-content-center mt-20">
+                    <div className="flex flex-col items-center text-center place-content-center mt-20">
                         <span><ShoppingBasket color="#525252" size={80} /></span>
-                        <h1 className="text-2xl">Səbətdə yemək yoxdur.</h1>
-                        <p className="text-neutral-600 text-md">Əsas səhifəyə geri dön və səbətə yemək əlavə et.</p>
+                        <h1 className="text-3xl">Səbətdə yemək yoxdur.</h1>
+                        <p className="text-neutral-800 text-md text-xl pt-3 pb-6">Əsas səhifəyə geri dön və səbətə yemək əlavə et.</p>
                         <Link to={"/"}>
-                            <button className="bg-[#4F5B2A] flex items-center gap-2 text-white rounded-lg px-4 py-2 mt-5 cursor-pointer">
-                                <House />
+                            <button className="bg-[#4F5B2A] flex items-center gap-2 text-white rounded-lg px-4 py-2 cursor-pointer shadow-md active:scale-97 transition-all ease-out">
+                                <span><House /></span>
                                 Əsas səhifə
                             </button>
                         </Link>
@@ -46,10 +47,10 @@ export default function Cart() {
                                     <p className="text-neutral-800 pb-8">{item.ingedrients?.toString().replaceAll(",", ", ")}</p>
                                 </article>
                                 <div className="flex gap-6">
-                                    <div className="bg-neutral-100 rounded-lg flex w-30 justify-between items-center gap-5">
+                                    <div className="bg-neutral-100 rounded-lg flex w-40 justify-between items-center gap-2">
                                         <button onClick={() => decrease(item)} disabled={item.quantity > 1 ? false : true} className="bg-[#4F5B2A] text-lg w-10 h-10 rounded-lg flex items-center justify-center text-white disabled:cursor-not-allowed disabled:opacity-50 transition-opacity ease-out">-</button>
                                         <span className="text-center text-neutral-600">{item.quantity}</span>
-                                        {/* <input type="number" min={1} max={15}/> */}
+                                        {/* <input className="w-15 h-full text-center text-neutral-700" type="number" min={1} inputMode="numeric" value={item.quantity}/> */}
                                         <button onClick={() => increase(item)} className="bg-[#4F5B2A] text-lg w-10 h-10 rounded-lg flex items-center justify-center text-white">+</button>
                                     </div>
                                     <button className="bg-red-700 py-2 px-4 text-white active:scale-97 rounded-lg font-medium" onClick={() => (clear(item), toast.success(`${item.name} yeməyi səbətdən silindi!`))}>Sil</button>
