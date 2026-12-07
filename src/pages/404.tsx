@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="container mx-auto px-4 flex flex-col justify-center items-center">
         <div className="text-center">
           <h1 className="text-9xl">404</h1>
-          <h3 className="text-neutral-800 pt-3 pb-6 text-2xl">Axtardığın burda yoxdur.</h3>
+          <h3 className="text-neutral-800 pt-3 pb-6 text-xl">Axtardığın burda yoxdur.</h3>
         </div>
         <div className="mt-3">
           <Link to={"/"}>
