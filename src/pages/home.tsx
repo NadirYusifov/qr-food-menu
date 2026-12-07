@@ -1,7 +1,7 @@
-import { data } from "../data/foods";
-import Card from "../components/card";
-import Tabs from "../components/tabs";
 import { Info } from "lucide-react";
+import { data } from "../data/foods";
+import Card from "../components/ui/card";
+import Tabs from "../components/ui/tabs";
 
 export default function Home() {
     const group = Object.groupBy(data, ({ category }) => category)
@@ -10,7 +10,7 @@ export default function Home() {
         <>
             <section>
                 <div className="container mx-auto px-4 mt-10 w-full lg:w-1/2">
-                    <h1 className="text-lg">Hal-hazırda saytda <strong>{data.length}</strong> dənə yemək var.</h1>
+                    <h1 className="text-lg">Hal-hazırda saytda <strong>{data.length} dənə yemək var.</strong></h1>
                 </div>
                 <div className="flex flex-col place-items-center w-full">
                     <div className="flex items-center gap-4 overflow-y-scroll w-full lg:w-1/2 mt-10 px-4 top-0 sticky">
@@ -25,7 +25,7 @@ export default function Home() {
                 </div>
                 <div className="contianer mx-auto px-4 w-full lg:w-1/2">
                     <div>
-                        {/* 
+                        {/*
                         [https://medium.com/@artemkhrenov/javascript-grouping-methods-object-groupby-and-map-groupby-5bcb0e2134bf] ‒ JavaScript Grouping Methods: Object.groupBy() and Map.groupBy() - Artem Khrienov
                         [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries] Object.entries - MDN
                         */}
