@@ -17,7 +17,7 @@ export default function Card({ food }: Props) {
                     <h1 className="text-xl font-medium">{food.name}</h1>
                     <p className="text-neutral-800 pt-1.5">{food.ingedrients?.toString().replaceAll(",", ", ")}</p>
                 </div>
-                <button onClick={() => (addCart({...food}), toast.success(<span>Səbətə <b>{food.name}</b> yeməyi əlavə olundu. </span>))} className="text-white flex place-content-center gap-2 w-full px-4 py-2 bg-[#4F5B2A] rounded-lg active:scale-97 mt-5 transition-all ease-out"><ShoppingCartPlus /> Səbətə əlavə et</button>
+                <button onClick={() => (addCart({...food}), toast.success(<span>Səbətə <b>{food.name}</b> yeməyi əlavə olundu. </span>))} className="text-white flex place-content-center gap-2 w-full px-4 py-2 bg-[#4F5B2A] rounded-lg active:scale-97 mt-5 transition-all ease-out cursor-pointer"><ShoppingCartPlus /> Səbətə əlavə et</button>
             </div>
         </>
     )
