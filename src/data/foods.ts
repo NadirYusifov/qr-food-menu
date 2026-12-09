@@ -38,8 +38,8 @@ export const data: Foods[] = [
   },
   {
     category: "Salatlar",
-    ingedrients: ["Pomidor", "Xiyar", "Soğan", "Göyərti", "Duz"],
-    name: "Çoban salatı"
+    ingedrients: ["Çuğundur", "Kartof", "Kök", "Toyuq əti", "Mayonez", "Nar", "İstiot", "Duz"],
+    name: "Şuba salatı"
   },
   {
     category: "Salatlar",
