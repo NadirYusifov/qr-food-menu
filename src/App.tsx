@@ -7,18 +7,20 @@ import Footer from "./layout/footer";
 import { CircleX } from "lucide-react";
 import Referances from "./pages/referances";
 import { Route, Routes, useLocation } from "react-router";
-// import Toast from "./components/ui/toast";
 import toast, { ToastBar, Toaster } from "react-hot-toast";
 
 export default function App() {
     // const clickScrollTop = useRef(window.scrollTo(0, 0))
+    
+    // ======
+    // Scroll Restoration in React Router: [https://dev.to/tene/scroll-restoration-in-react-router-4gnm] ‒ TenE - DEV
     const clickScrollTop = useLocation()
-    console.log(clickScrollTop.hash)
 
     useEffect(() => {
         if (clickScrollTop.hash) return;
         window.scrollTo({ top: 0, left: 0, behavior: "smooth" })
     }, [clickScrollTop.hash, clickScrollTop.pathname])
+    // ======
 
     return (
         <div >
