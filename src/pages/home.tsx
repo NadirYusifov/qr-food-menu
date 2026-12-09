@@ -2,8 +2,17 @@ import { Info } from "lucide-react";
 import { data } from "../data/foods";
 import Card from "../components/ui/card";
 import Tabs from "../components/ui/tabs";
+import UpButton from "../components/ui/upbutton";
+import { Slides, type SlideDirection } from "@animate-ui/react/primitives/effects/slide"
 
-export default function Home() {
+interface animationType {
+    delay?: number
+    direction?: SlideDirection
+    offset?: number
+}
+
+export default function Home({ delay = 0, direction = "up", offset = 100 }: animationType) {
+    // This is data group category
     const group = Object.groupBy(data, ({ category }) => category)
 
     return (
@@ -34,10 +43,14 @@ export default function Home() {
                                 <article className="scroll-mt-25" id={category.replaceAll(" ", "").toLowerCase()}>
                                     <h1 className="text-2xl mt-20 pb-3">{category}</h1>
                                 </article>
-                                <div className="grid grid-cols-2 gap-4">
-                                    {foods?.map((item, id) => (
-                                        <Card key={id} food={item} />
-                                    ))}
+                                <div key={`${delay}-${direction}-${offset}`}>
+                                <Slides holdDelay={100} delay={delay} direction={direction} offset={offset}>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        {foods?.map((item, id) => (
+                                            <Card key={id} food={item} />
+                                        ))}
+                                    </div>
+                                </Slides>
                                 </div>
                             </div>
                         ))}
@@ -47,6 +60,10 @@ export default function Home() {
                             <Info size={24} />
                         </span>
                         <p className="text-lg">*Menular Sİ (süni intellekt) və bəziləri isə manual, yəni əl ilə yazılıb. Tərkiblərin bəzilərinə əlavələr və çıxatmalar olub. Bundan əlavə yeməklərin özləri və tərkibləri yanlış ola bilər.</p>
+                    </div>
+                    {/* Scroll up button */}
+                    <div className="fixed bottom-4 right-4">
+                        <UpButton />
                     </div>
                 </div>
             </section>
