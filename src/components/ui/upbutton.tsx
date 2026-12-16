@@ -10,6 +10,6 @@ export default function UpButton() {
     }
     // ======
 
-    return <button className={`bg-[#4F5B2A] w-13 h-13 rounded-lg cursor-pointer flex items-center justify-center shadow-md animate-up-button`} onClick={scrollUp}><ArrowUp color="white" /></button>
+    return <button className={`bg-[#B8892D] w-13 h-13 rounded-lg cursor-pointer flex items-center justify-center shadow-md animate-up-button`} onClick={scrollUp}><ArrowUp color="white" /></button>
 
 }
