@@ -1,17 +1,11 @@
+import {motion} from "motion/react"
 import { Info } from "lucide-react";
 import { data } from "../data/foods";
 import Card from "../components/ui/card";
 import Tabs from "../components/ui/tabs";
 import UpButton from "../components/ui/upbutton";
-import { Slides, type SlideDirection } from "@animate-ui/react/primitives/effects/slide"
 
-interface animationType {
-    delay?: number
-    direction?: SlideDirection
-    offset?: number
-}
-
-export default function Home({ delay = 0, direction = "up", offset = 100 }: animationType) {
+export default function Home() {
     // This is data group category
     const group = Object.groupBy(data, ({ category }) => category)
 
@@ -43,14 +37,12 @@ export default function Home({ delay = 0, direction = "up", offset = 100 }: anim
                                 <article className="scroll-mt-25" id={category.replaceAll(" ", "").toLowerCase()}>
                                     <h1 className="text-2xl mt-20 pb-3">{category}</h1>
                                 </article>
-                                <div key={`${delay}-${direction}-${offset}`}>
-                                <Slides holdDelay={100} delay={delay} direction={direction} offset={offset}>
-                                    <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <motion.div initial={{y: 100, opacity: 0}} animate={{y: 0, opacity: 1}} transition={{duration: 0.3, ease: "easeOut"}} className="grid grid-cols-2 gap-4">
                                         {foods?.map((item, id) => (
                                             <Card key={id} food={item} />
                                         ))}
-                                    </div>
-                                </Slides>
+                                    </motion.div>
                                 </div>
                             </div>
                         ))}
